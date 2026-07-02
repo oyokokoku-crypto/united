@@ -1,0 +1,276 @@
+/* =========================================================
+   山陰中央新報 雲南ユナイテッドリーグ — one-page redesign
+   palette : 日 (sun gold) × 月 (moon silver-blue) on ink
+   ========================================================= */
+:root{
+  --ink:        #0c0e14;
+  --ink-soft:   #14171f;
+  --paper:      #f5f2ea;
+  --paper-dim:  rgba(245,242,234,.68);
+  --sun:        #eda63c;   /* 日 */
+  --moon:       #a9b6cf;   /* 月 */
+  --line:       rgba(245,242,234,.14);
+
+  --font-display: "Shippori Antique B1", sans-serif;
+  --font-body:    "Zen Kaku Gothic New", sans-serif;
+  --font-latin:   "Oswald", sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  color:var(--paper);
+  line-height:1.9;
+  overflow-x:hidden;
+}
+img,video{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+
+/* ---------- 背景動画（固定・音声なし） ---------- */
+.bg-video{ position:fixed; inset:0; z-index:0; }
+.bg-video video{
+  width:100%; height:100%;
+  object-fit:cover;
+  transform:scale(1.04);           /* 低解像度のエッジを隠す */
+  filter:saturate(.92) contrast(1.02);
+}
+.bg-video__tint{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg,
+      rgba(12,14,20,.5) 0%,
+      rgba(12,14,20,.38) 40%,
+      rgba(12,14,20,.55) 100%);
+}
+/* ヒーロー以降はほぼ塗り潰しでコンテンツを読みやすく */
+main, .footer{ position:relative; z-index:1; }
+.header{ z-index:10; }
+
+/* ---------- ヘッダー ---------- */
+.header{
+  position:fixed; top:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px clamp(20px,4vw,48px);
+  background:linear-gradient(180deg, rgba(12,14,20,.72), rgba(12,14,20,0));
+}
+.header__brand{ display:flex; align-items:center; gap:12px; }
+.header__name{
+  font-family:var(--font-display);
+  font-size:15px; letter-spacing:.06em; line-height:1.3;
+  display:flex; flex-direction:column;
+}
+.header__name small{
+  font-family:var(--font-latin);
+  font-family:var(--font-body);
+  font-size:10px; font-weight:500; color:var(--paper-dim); letter-spacing:.2em;
+}
+.header__nav{ display:flex; align-items:center; gap:clamp(14px,2.4vw,28px); font-size:13px; letter-spacing:.12em; }
+.header__nav a:not(.header__cta){ opacity:.85; transition:opacity .25s; }
+.header__nav a:not(.header__cta):hover{ opacity:1; }
+.header__cta{
+  padding:9px 18px; border-radius:999px;
+  background:var(--sun); color:var(--ink); font-weight:700;
+  transition:transform .25s, box-shadow .25s;
+}
+.header__cta:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(237,166,60,.35); }
+
+/* ---------- 日月マーク ---------- */
+.mark{ position:relative; width:26px; height:26px; flex:none; }
+.mark__sun,.mark__moon{ position:absolute; border-radius:50%; width:17px; height:17px; }
+.mark__sun{ left:0; top:0; background:var(--sun); }
+.mark__moon{ right:0; bottom:0; background:var(--moon); mix-blend-mode:screen; opacity:.9; }
+.mark--lg{ width:34px; height:34px; display:inline-block; vertical-align:-9px; margin-right:10px; }
+.mark--lg .mark__sun,.mark--lg .mark__moon{ width:22px; height:22px; }
+
+/* ---------- ヒーロー ---------- */
+.hero{
+  position:relative; z-index:1;
+  min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:120px clamp(20px,6vw,72px) 96px;
+}
+.hero__eyebrow{
+  font-family:var(--font-latin);
+  font-size:clamp(11px,1.2vw,13px); font-weight:500;
+  letter-spacing:.42em; color:var(--moon);
+}
+.hero__eyebrow span{ margin-left:1em; color:var(--paper-dim); }
+.hero__title{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(44px,9.2vw,118px);
+  line-height:1.12; letter-spacing:.02em;
+  margin:14px 0 20px;
+  text-shadow:0 4px 40px rgba(0,0,0,.45);
+}
+.hero__title span{ display:block; }
+.hero__league{
+  display:inline-block;
+  font-family:var(--font-display);
+  font-size:clamp(15px,2vw,21px); letter-spacing:.14em;
+  padding:8px 16px;
+  border-left:4px solid var(--sun);
+  background:rgba(12,14,20,.5);
+}
+.hero__sub{
+  margin-top:22px;
+  font-size:clamp(13px,1.5vw,15px);
+  color:var(--paper-dim); letter-spacing:.08em;
+}
+
+/* ニュースティッカー */
+.hero__ticker{
+  position:absolute; left:0; right:0; bottom:0;
+  display:flex; align-items:stretch;
+  background:rgba(12,14,20,.82);
+  border-top:1px solid var(--line);
+  font-size:12.5px; letter-spacing:.06em;
+  backdrop-filter:blur(6px);
+}
+.hero__ticker-label{
+  font-family:var(--font-latin); font-weight:600; letter-spacing:.3em;
+  background:var(--sun); color:var(--ink);
+  padding:12px 18px 12px 22px; flex:none; display:flex; align-items:center;
+}
+.hero__ticker-body{ padding:12px 20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* スクロールサイン */
+.hero__scroll{
+  position:absolute; right:clamp(16px,3vw,36px); bottom:78px;
+  font-family:var(--font-latin); font-size:10px; letter-spacing:.34em;
+  writing-mode:vertical-rl; color:var(--paper-dim);
+  display:flex; align-items:center; gap:10px;
+}
+.hero__scroll span{
+  width:1px; height:52px; background:var(--paper-dim);
+  transform-origin:top; animation:scrollline 2.2s ease-in-out infinite;
+}
+@keyframes scrollline{ 0%{transform:scaleY(0)} 45%{transform:scaleY(1)} 100%{transform:scaleY(1); opacity:0} }
+
+/* ---------- セクション共通 ----------
+   背景を半透明＋軽いブラーにして、スクロール中も動画が透けて見えるように */
+.section{
+  position:relative;
+  background:rgba(12,14,20,.62);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.section__inner{
+  max-width:960px; margin:0 auto;
+  padding:clamp(72px,11vw,128px) clamp(20px,5vw,48px);
+}
+.section__label{
+  font-family:var(--font-latin); font-weight:500;
+  font-size:12px; letter-spacing:.42em; color:var(--moon);
+  display:flex; align-items:center; gap:10px; margin-bottom:22px;
+}
+.dot{ width:12px; height:12px; border-radius:50%; display:inline-block; }
+.dot--sun{ background:var(--sun); }
+.dot--moon{ background:var(--moon); }
+.section__title{
+  font-family:var(--font-display); font-weight:400;
+  font-size:clamp(28px,4.6vw,46px); line-height:1.4; letter-spacing:.04em;
+  margin-bottom:26px;
+  text-shadow:0 2px 24px rgba(0,0,0,.6);
+}
+.section__lead{
+  max-width:640px; color:rgba(245,242,234,.82);
+  font-size:clamp(13.5px,1.5vw,15px); letter-spacing:.05em;
+  text-shadow:0 1px 14px rgba(0,0,0,.55);
+}
+
+.section--concept{ background:rgba(12,14,20,.58); border-top:1px solid var(--line); }
+.section--action{ background:rgba(16,19,27,.66); }
+.section--common{ background:rgba(12,14,20,.6); border-top:1px solid var(--line); }
+
+/* ---------- 3本柱カード ---------- */
+.cards{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+  margin-top:44px;
+}
+.card{
+  border:1px solid var(--line); border-radius:14px;
+  padding:30px 26px 34px;
+  background:rgba(12,14,20,.55);
+  transition:transform .35s, border-color .35s, background .35s;
+}
+.card:hover{ transform:translateY(-6px); border-color:rgba(237,166,60,.5); background:rgba(12,14,20,.7); }
+.card__num{
+  font-family:var(--font-latin); font-weight:600;
+  font-size:13px; letter-spacing:.3em; color:var(--sun);
+  margin-bottom:14px;
+}
+.card__title{
+  font-family:var(--font-display); font-weight:400;
+  font-size:20px; letter-spacing:.05em; margin-bottom:12px;
+}
+.card__body{ font-size:13.5px; color:var(--paper-dim); letter-spacing:.04em; }
+
+/* ---------- コモン ---------- */
+.common__actions{ display:flex; flex-wrap:wrap; gap:14px; margin:36px 0 30px; }
+.btn{
+  display:inline-block; padding:15px 34px; border-radius:999px;
+  font-weight:700; font-size:14px; letter-spacing:.1em;
+  transition:transform .25s, box-shadow .25s, background .25s;
+}
+.btn--sun{ background:var(--sun); color:var(--ink); }
+.btn--sun:hover{ transform:translateY(-2px); box-shadow:0 8px 22px rgba(237,166,60,.35); }
+.btn--ghost{ border:1px solid var(--moon); color:var(--moon); }
+.btn--ghost:hover{ background:rgba(169,182,207,.12); transform:translateY(-2px); }
+
+.cf{
+  display:flex; align-items:center; flex-wrap:wrap; gap:14px 18px;
+  border:1px dashed rgba(237,166,60,.45); border-radius:12px;
+  padding:18px 22px;
+}
+.cf__badge{
+  font-size:11px; font-weight:700; letter-spacing:.2em;
+  background:var(--sun); color:var(--ink);
+  border-radius:4px; padding:4px 10px;
+}
+.cf__text{ font-size:13.5px; letter-spacing:.05em; }
+.cf__link{ font-size:13px; color:var(--sun); letter-spacing:.08em; margin-left:auto; }
+.cf__link:hover{ text-decoration:underline; }
+
+/* ---------- フッター ---------- */
+.footer{
+  background:rgba(8,10,15,.78);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  border-top:1px solid var(--line);
+}
+.footer__inner{
+  max-width:960px; margin:0 auto; text-align:center;
+  padding:64px 24px 48px;
+}
+.footer__brand{
+  font-family:var(--font-display); font-size:19px; letter-spacing:.1em;
+}
+.footer__tag{ margin-top:10px; font-size:12px; color:var(--paper-dim); letter-spacing:.22em; }
+.footer__copy{
+  margin-top:30px; font-family:var(--font-latin);
+  font-size:10.5px; letter-spacing:.22em; color:rgba(245,242,234,.4);
+}
+
+/* ---------- リビール ---------- */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease; }
+.reveal.is-in{ opacity:1; transform:none; }
+.d1{ transition-delay:.08s } .d2{ transition-delay:.2s } .d3{ transition-delay:.34s }
+.d4{ transition-delay:.46s } .d5{ transition-delay:.6s }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .hero__scroll span{ animation:none; }
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width:820px){
+  .cards{ grid-template-columns:1fr; }
+  .header__nav a:not(.header__cta){ display:none; }
+  .hero{ padding-bottom:120px; }
+  .hero__scroll{ display:none; }
+  .cf__link{ margin-left:0; }
+}
